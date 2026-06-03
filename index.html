@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Jarvis Vision</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- TOP HUD -->
+    <div class="hud-top">
+      <div class="brand">JARVIS VISION</div>
+
+      <div id="status">
+        Status: idle
+      </div>
+    </div>
+
+    <!-- CAMERA AREA -->
+    <div class="camera-shell">
+
+      <!-- LIVE CAMERA -->
+      <video
+        id="video"
+        autoplay
+        playsinline
+        muted
+      ></video>
+
+      <!-- AI OVERLAY -->
+      <canvas id="overlay"></canvas>
+
+      <!-- HUD FRAME -->
+      <div class="scan-frame"></div>
+
+      <!-- CROSSHAIR -->
+      <div class="crosshair"></div>
+
+    </div>
+
+    <!-- CONTROL BUTTONS -->
+    <div class="controls">
+
+      <button id="startCameraBtn" type="button">
+        Camera: Off
+      </button>
+
+      <button id="scanOnceBtn" type="button">
+        Scan Once
+      </button>
+
+      <button id="scanBtn" type="button">
+        Realtime Scan: Off
+      </button>
+
+      <button id="micBtn" type="button">
+        Mic: Off
+      </button>
+
+      <button id="ocrBtn" type="button">
+        Read Text
+      </button>
+
+      <button id="captureBtn" type="button">
+        Capture
+      </button>
+
+      <button id="aiVisionBtn" type="button">
+        Ask AI Vision
+      </button>
+
+      <button id="gestureBtn" type="button">
+        Gesture: On
+      </button>
+
+      <button id="stopBtn" type="button">
+        Stop All
+      </button>
+
+    </div>
+
+    <!-- INFO PANEL -->
+    <div class="panel">
+
+      <!-- MIC TRANSCRIPT -->
+      <h3>Transcript</h3>
+
+      <p id="transcript">
+        -
+      </p>
+
+      <!-- AI RESPONSE -->
+      <h3>AI Response</h3>
+
+      <p id="response">
+        System ready.
+      </p>
+
+      <!-- LEVEL 2 AI CONFIG -->
+      <h3>Level 2 AI Vision</h3>
+
+      <div class="ai-config">
+        <input
+          id="apiKeyInput"
+          type="password"
+          placeholder="Paste OpenAI API key untuk testing lokal"
+          autocomplete="off"
+        />
+
+        <input
+          id="aiPromptInput"
+          type="text"
+          placeholder="Tanya AI, contoh: jelaskan apa yang kamu lihat"
+          value="Jelaskan apa yang terlihat dari kamera secara singkat dalam bahasa Indonesia."
+        />
+
+        <div class="ai-config-actions">
+          <button id="saveApiKeyBtn" type="button">
+            Save Key
+          </button>
+
+          <button id="clearApiKeyBtn" type="button">
+            Clear Key
+          </button>
+        </div>
+      </div>
+
+      <p class="hint">
+        Catatan: API key di browser hanya untuk testing lokal. Untuk produksi, pindahkan request AI ke backend.
+      </p>
+
+      <!-- OCR RESULT -->
+      <h3>OCR Text</h3>
+
+      <p id="ocrResult">
+        -
+      </p>
+
+      <!-- CAPTURE RESULT -->
+      <h3>Capture Preview</h3>
+
+      <div id="capturePreview">
+        No capture yet.
+      </div>
+
+      <!-- DETECTED OBJECT -->
+      <h3>Detected Objects</h3>
+
+      <ul id="detections"></ul>
+
+    </div>
+
+  </div>
+
+  <!-- TENSORFLOW -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+
+  <!-- COCO SSD -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+
+  <!-- OCR -->
+  <script src="https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"></script>
+
+  <!-- MEDIAPIPE -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+
+  <!-- MAIN APP -->
+  <script src="app.js"></script>
+
+</body>
+</html>
